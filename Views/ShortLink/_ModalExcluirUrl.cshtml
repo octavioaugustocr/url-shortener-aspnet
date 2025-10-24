@@ -1,0 +1,17 @@
+﻿@model short_link_aspnet.Models.UrlModel;
+
+<div class="modal-header">
+    <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Atenção</h1>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body text-white">
+    Você tem certeza que deseja excluir essa URL?
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+
+    @using (Html.BeginForm("ConfirmarExcluirUrl", "ShortLink", new { id = Model.Id }, FormMethod.Post))
+    {
+        <button type="submit" class="btn btn-danger btn-outline-light">Confirmar</button>
+    }
+</div>

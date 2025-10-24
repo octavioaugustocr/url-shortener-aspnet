@@ -1,0 +1,95 @@
+﻿@model List<short_link_aspnet.Models.UrlModel>;
+
+<div class="mb-4 border border-secondary rounded-3" style="padding: 1.5% 2% 2% 2%">
+    <h5 class="text-white">Filtros</h5>
+    <form asp-action="ObterUrlsPorFiltro" asp-controller="ShortLink" method="get">
+        <div class="row">
+            <div class="col-4 d-flex h-25" style="width: 50% !important;">
+                <label for="descricao" class="form-label text-white m-2">Pesquisar: </label>
+                <input type="text" id="descricao" name="descricao" required value="@ViewBag.Descricao" class="form-control" />
+            </div>
+
+            <div class="col-2 d-flex" style="width: 28% !important;">
+                <label class="form-label text-white w-75 mt-2">Filtrar por: </label>
+                @{
+                    var selecionado = Convert.ToString(ViewBag.Campo);
+                }
+                <select id="campo" name="campo" class="form-select h-100 w-100" required>
+                    <option disabled selected="">Selecionar</option>
+                    <option value="urlOriginal" selected="@(selecionado == "urlOriginal")">URL Original</option>
+                    <option value="urlEncurtada" selected="@(selecionado == "urlEncurtada")">URL Encurtada</option>
+                    <option value="dataExpiracao" selected="@(selecionado == "dataExpiracao")">Data de Expiração</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 15% !important; margin: 0 1% 0 1%;"><i class="bi bi-search"></i> Buscar</button>
+            <button type="submit" asp-action="LimparFiltros" asp-controller="ShortLink" class="btn btn-sm text-white fs-4" style="width: 5% !important; margin: -0.4% 0 0 0;" id="btnLimparFiltros" title="Limpar Filtros"><i class="bi bi-x-lg"></i></button>
+        </div>
+    </form>
+</div>
+
+<table class="table table-hover">
+    <tr class="table-dark">
+        <td class="text-white"># <i class="bi bi-caret-down filtrar-maior-menor" style="font-size: 15px;"></i></td>
+        <td class="text-white text-center">Cliques <i class="bi bi-caret-down filtrar-maior-menor" style="font-size: 14px;"></i></td>
+        <td class="text-white">Data de Expiração <i class="bi bi-caret-down filtrar-maior-menor" style="font-size: 14px;"></i></td>
+        <td class="text-white">Url Original</td>
+        <td class="text-white">Url Encurtada</td>
+        <td class="text-white">Ação</td>
+    </tr>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var url in Model)
+        {
+            <tr>
+                <td class="text-white text-end">@url.Id</td>
+                <td class="text-white text-center">@url.QuantidadeCliques</td>
+                <td class="text-white text-center">@url.DataExpiracao</td>
+                <td class="text-white">@url.UrlOriginal</td>
+                <td class="text-white">@url.UrlEncurtada</td>
+                <td class="text-center">
+                    <a href="#" url-id="@url.Id" url-encurtada="@url.UrlEncurtada" class="btn btn-sm btn-primary btn-copiar-url" title="Copiar Url Encurtada"><i class="bi bi-copy"></i></a>
+                    <a href="#" url-id="@url.Id" class="btn btn-sm btn-success btn-editar-url" title="Editar Url Encurtada"><i class="bi bi-pen"></i></a>
+                    <a href="#" url-id="@url.Id" class="btn btn-sm btn-danger btn-excluir-url" title="Deletar Url Encurtada"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="6" class="fst-italic text-white text-center">Nenhuma URL encontrada!</td>
+        </tr>
+    }
+</table>
+
+<!-- Modal Confirmar Excluir URL -->
+<div class="modal fade" id="modalConfirmarExcluirUrl" tabindex="-1" aria-labelledby="modalConfirmarExcluirUrl" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark">
+            <div id="conteudoModalExcluirUrl"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar URL -->
+<div class="modal fade" id="modalEditarUrl" tabindex="-1" aria-labelledby="modalEditarUrl" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-dark">
+            <div id="conteudoModalEditarUrl"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Copiado com Sucesso -->
+<div class="modal fade" id="modalCopiadoComSucesso" tabindex="-1" aria-labelledby="modalCopiadoComSucesso" aria-hidden="true">
+    <div class="modal-dialog" style="width: 250px; height: 50px;">
+        <div class="modal-content bg-dark border-light">
+            <div class="modal-body">
+
+                <h1 class="modal-title fs-6 text-white text-center" id="exampleModalLabel"><i class="bi bi-clipboard-check-fill text-success"></i>  Copiado com sucesso!</h1>
+            </div>
+        </div>
+    </div>
+</div>

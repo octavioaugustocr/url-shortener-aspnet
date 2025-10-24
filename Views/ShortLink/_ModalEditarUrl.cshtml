@@ -1,0 +1,18 @@
+﻿@model short_link_aspnet.Models.UrlModel;
+
+<div class="modal-header">
+    <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Editar URL</h1>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form asp-action="ConfirmarEditarUrl" asp-controller="ShortLink" method="post">
+    <div class="modal-body text-white">
+        <input type="hidden" asp-for="Id" value="@Model.Id" />
+        <label class="text-white mb-1">Data de Expiração</label>
+        <input type="date" class="form-control w-50" required asp-for="DataExpiracao" min="@DateTime.Now.ToString("yyyy-MM-dd")" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        <span class="text-danger" asp-validation-for="DataExpiracao"></span>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Confirmar</button>
+    </div>
+</form>

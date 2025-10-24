@@ -1,0 +1,16 @@
+body {
+    background-color: #151a1a;
+}
+
+#btnLimparFiltros i {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+#btnLimparFiltros:hover i {
+    transform: rotate(180deg);
+}
+
+.table-dark:hover i {
+    cursor: pointer;
+}
